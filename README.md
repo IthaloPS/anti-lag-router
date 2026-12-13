@@ -19,6 +19,8 @@ npm start -- --config config/routes.example.json --json
 
 ## Painel de regiões
 
+Nas releases 0.2.0 em diante, o instalador do Windows é um `.exe` que abre o app ao concluir. No Mac, abra o `.dmg` e arraste o app para **Aplicativos**. Use `arm64` em Apple Silicon e `x64` em Intel. Esses instaladores incluem o runtime e o painel abre em janela própria. Para descoberta passiva, instale também o Wireshark com TShark e o componente de captura da plataforma.
+
 No macOS, rode `npm run build:mac` para gerar `dist/Anti Lag Router.app`. Abra o aplicativo pelo Finder. Ele usa o Node.js instalado no Mac e abre o painel no navegador padrão. No painel você pode escolher jogo e região, listar processos e interfaces para a captura e salvar os endpoints TCP encontrados. A captura precisa de Wireshark com TShark e ChmodBPF.
 
 No Windows, extraia o ZIP e abra `Anti Lag Router.cmd` pelo Explorador. Mantenha a janela do lançador aberta enquanto usa o painel. Instale Node.js 20 ou superior. Para captura, instale Wireshark com TShark e Npcap.

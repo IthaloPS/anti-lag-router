@@ -1,6 +1,8 @@
 {
   "name": "anti-lag-router",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "main": "scripts/desktop.cjs",
+  "author": "IthaloPS",
   "private": true,
   "type": "module",
   "description": "MVP de medição e seleção de rotas para jogos online.",
@@ -10,8 +12,26 @@
     "ui": "node src/panel.js",
     "build:mac": "sh scripts/build-mac.sh",
     "build:windows": "sh scripts/build-windows.sh",
+    "desktop": "electron .",
+    "package:mac": "electron-builder --mac dmg",
+    "package:windows": "electron-builder --win nsis",
     "check": "node --check src/cli.js && node --check src/config.js && node --check src/probe.js && node --check src/ranking.js",
     "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "local.antilagrouter.app",
+    "productName": "Anti Lag Router",
+    "asar": false,
+    "directories": { "output": "dist/installers" },
+    "files": ["scripts/desktop.cjs", "src/**/*", "config/routes.example.json", "package.json"],
+    "artifactName": "anti-lag-router-${version}-${os}-${arch}.${ext}",
+    "mac": { "category": "public.app-category.utilities", "identity": null },
+    "win": { "target": ["nsis"] },
+    "nsis": { "oneClick": true, "perMachine": false, "runAfterFinish": true }
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,66 @@
+name: Desktop installers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - runner: windows-latest
+            command: package:windows
+            artifact: windows
+            extension: exe
+          - runner: macos-15
+            command: package:mac
+            artifact: macos-arm64
+            extension: dmg
+          - runner: macos-15-intel
+            command: package:mac
+            artifact: macos-x64
+            extension: dmg
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run ${{ matrix.command }} -- --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/installers/*.${{ matrix.extension }}
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: installers
+      - name: Publish Windows and macOS releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.sha }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          gh release create "v${version}-windows" installers/windows/*.exe \
+            --target "$TARGET" --title "Anti Lag Router ${version} — Windows" \
+            --notes 'Execute o instalador .exe. O painel abre ao concluir. A captura requer Wireshark com TShark e Npcap.' --latest=false
+          gh release create "v${version}-macos" installers/macos-*/*.dmg \
+            --target "$TARGET" --title "Anti Lag Router ${version} — macOS" \
+            --notes 'Abra o DMG e arraste o app para Aplicativos. Escolha arm64 para Apple Silicon ou x64 para Intel. O app não é notarizado. A captura requer Wireshark com TShark e ChmodBPF.' --latest=false
