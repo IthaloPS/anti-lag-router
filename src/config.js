@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { games } from './games.js';
 
 const DEFAULTS = Object.freeze({
   samples: 5,
@@ -30,6 +31,9 @@ export async function loadConfig(path) {
   }
 
   config.endpoints.forEach((endpoint, index) => {
+    if (endpoint.game !== undefined && !Object.hasOwn(games, endpoint.game)) {
+      throw new Error(`endpoints[${index}].game deve ser arena ou albion`);
+    }
     if (!endpoint.name || !endpoint.host) {
       throw new Error(`endpoints[${index}] precisa de name e host`);
     }

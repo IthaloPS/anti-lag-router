@@ -8,6 +8,8 @@
     "start": "node src/cli.js",
     "discover": "node src/discover.js",
     "ui": "node src/panel.js",
+    "build:mac": "sh scripts/build-mac.sh",
+    "build:windows": "sh scripts/build-windows.sh",
     "check": "node --check src/cli.js && node --check src/config.js && node --check src/probe.js && node --check src/ranking.js",
     "test": "node --test"
   },

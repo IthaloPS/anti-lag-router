@@ -2,11 +2,16 @@
 import { loadConfig } from './config.js';
 import { measureEndpoints } from './probe.js';
 import { rankMeasurements } from './ranking.js';
+import { defaultGame, games } from './games.js';
 
 function parseArgs(argv) {
   const args = { config: 'config/routes.example.json', json: false };
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === '--config') args.config = argv[++index];
+    else if (argv[index] === '--game') {
+      args.game = argv[++index];
+      if (!Object.hasOwn(games, args.game)) throw new Error('Informe --game arena ou albion.');
+    }
     else if (argv[index] === '--json') args.json = true;
     else if (argv[index] === '--help' || argv[index] === '-h') args.help = true;
     else throw new Error(`argumento desconhecido: ${argv[index]}`);
@@ -15,7 +20,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log('Uso: npm start -- [--config caminho.json] [--json]');
+  console.log('Uso: npm start -- [--config caminho.json] [--game arena|albion] [--json]');
 }
 
 async function main() {
@@ -23,15 +28,20 @@ async function main() {
   if (args.help) return printHelp();
 
   const config = await loadConfig(args.config);
-  const measurements = await measureEndpoints(config.endpoints, config);
+  const selected = args.game ?? defaultGame(config);
+  const game = args.game ? games[selected].name : config.game;
+  const endpoints = config.endpoints.filter((endpoint) =>
+    (endpoint.game ?? defaultGame(config)) === selected && (!endpoint.protocol || endpoint.protocol === 'tcp'));
+  if (!endpoints.length) throw new Error('Nenhum endpoint TCP configurado para este jogo.');
+  const measurements = await measureEndpoints(endpoints, config);
   const ranking = rankMeasurements(measurements, config.weights);
 
   if (args.json) {
-    console.log(JSON.stringify({ game: config.game, ranking }, null, 2));
+    console.log(JSON.stringify({ game, ranking }, null, 2));
     return;
   }
 
-  console.log(`\n${config.game ?? 'Jogo'} — ranking de endpoints\n`);
+  console.log(`\n${game ?? 'Jogo'} — ranking de endpoints\n`);
   console.table(ranking.map((route, index) => ({
     posição: index + 1,
     endpoint: route.name,

@@ -19,9 +19,17 @@ npm start -- --config config/routes.example.json --json
 
 ## Painel de regiões
 
+No macOS, rode `npm run build:mac` para gerar `dist/Anti Lag Router.app`. Abra o aplicativo pelo Finder. Ele usa o Node.js instalado no Mac e abre o painel no navegador padrão. No painel você pode escolher jogo e região, listar processos e interfaces para a captura e salvar os endpoints TCP encontrados. A captura precisa de Wireshark com TShark e ChmodBPF.
+
+No Windows, extraia o ZIP e abra `Anti Lag Router.cmd` pelo Explorador. Mantenha a janela do lançador aberta enquanto usa o painel. Instale Node.js 20 ou superior. Para captura, instale Wireshark com TShark e Npcap.
+
 Execute `npm run ui -- --config config/routes.example.json` e abra [o painel local](http://127.0.0.1:8787). Para usar seus próprios endpoints, informe `config/local.json` e atribua o campo `region` a cada destino TCP. A lista vem desse arquivo. Reinicie o painel após editar a configuração.
 
 A seleção fica salva no navegador e define os destinos das sondas TCP. O matchmaking e o redirecionamento do tráfego do jogo ficam fora do painel.
+
+O seletor **Jogo** alterna entre Arena Breakout Infinite e Albion Online. No Albion, o painel lista Américas, Europa e Ásia. Para habilitar a medição, adicione ao arquivo local um destino TCP observado na descoberta com `game: "albion"` e `region` igual ao nome da região. Preencha também `name`, `host` e `port`. Endpoints antigos do Arena continuam compatíveis.
+
+Para coletar destinos do Albion, use o PID do cliente e acrescente `--game albion` ao comando de descoberta. Para medir pelo terminal, use `npm start -- --config config/local.json --game albion`.
 
 ## Descobrir endpoints durante uma partida
 

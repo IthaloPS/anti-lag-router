@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { matchOutbound, packetFields } from './discovery.js';
 import { sampleMacSockets } from './mac-sockets.js';
+import { games } from './games.js';
 
 const socketSampler = `
 $ErrorActionPreference = 'Stop'
@@ -31,15 +32,17 @@ function completion(child, name) {
 async function main() {
   const { values } = parseArgs({ options: {
     pid: { type: 'string' },
+    game: { type: 'string' },
     interface: { type: 'string' },
     seconds: { type: 'string', default: '120' },
     tshark: { type: 'string' },
     help: { type: 'boolean' },
   } });
   if (values.help) {
-    console.log('npm run discover -- --pid PID --interface NUM [--seconds 120] [--tshark CAMINHO]');
+    console.log('npm run discover -- --pid PID --interface NUM [--game arena|albion] [--seconds 120] [--tshark CAMINHO]');
     return;
   }
+  if (values.game !== undefined && !Object.hasOwn(games, values.game)) throw new Error('Informe --game arena ou albion.');
   const mac = process.platform === 'darwin';
   if (!mac && process.platform !== 'win32') throw new Error('A descoberta está disponível no Windows e no macOS.');
   if (![values.pid, values.interface, values.seconds].every(positive) || Number(values.seconds) > 3600) {
@@ -102,6 +105,7 @@ async function main() {
       throw new Error('O coletor de sockets encerrou antes da captura.');
     })]);
     console.log(JSON.stringify({
+      game: values.game,
       pid: Number(values.pid),
       endpoints: [...endpoints.values()].sort((a, b) => b.packets - a.packets),
     }, null, 2));

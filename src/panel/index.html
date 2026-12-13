@@ -7,11 +7,13 @@
 <script src="/panel.js" type="module"></script>
 <main>
   <header>
-    <p>Arena Breakout Infinite</p>
     <h1>Anti Lag Router</h1>
   </header>
   <section aria-label="Seleção e medição">
     <form>
+      <label>Jogo
+        <select id="game" disabled></select>
+      </label>
       <label>Região para medir
         <select id="region" disabled></select>
       </label>
@@ -24,6 +26,25 @@
         <tbody></tbody>
       </table>
     </div>
+  </section>
+  <section aria-labelledby="capture-title">
+    <h2 id="capture-title">Descoberta de destinos</h2>
+    <button type="button" id="load-capture">Listar processos e interfaces</button>
+    <form id="capture" hidden>
+      <label>Processo <select name="pid" required></select></label>
+      <label>Interface <select name="interface" required></select></label>
+      <label>Duração (segundos) <input name="seconds" type="number" value="120" min="1" max="300" required></label>
+      <button>Capturar</button>
+    </form>
+    <p id="capture-status" role="status"></p>
+    <ul id="capture-results"></ul>
+    <form id="save-endpoint">
+      <label>IP do endpoint <input name="host" required placeholder="IP observado"></label>
+      <label>Porta TCP <input name="port" required type="number" min="1" max="65535"></label>
+      <label>Região <input name="region" required maxlength="80"></label>
+      <button>Salvar endpoint TCP</button>
+    </form>
+    <p id="save-status" role="status"></p>
   </section>
 </main>
 </html>
