@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti Lag Router</title>
+<link rel="stylesheet" href="/panel.css">
+<script src="/panel.js" type="module"></script>
+<main>
+  <header>
+    <p>Arena Breakout Infinite</p>
+    <h1>Anti Lag Router</h1>
+  </header>
+  <section aria-label="Seleção e medição">
+    <form>
+      <label>Região para medir
+        <select id="region" disabled></select>
+      </label>
+      <button disabled>Medir região</button>
+    </form>
+    <p id="status" role="status">Carregando regiões…</p>
+    <div class="results" hidden>
+      <table>
+        <thead><tr><th>Endpoint TCP</th><th>Latência</th><th>Variação</th><th>Falhas de conexão</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</html>

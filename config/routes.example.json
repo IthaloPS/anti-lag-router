@@ -1,0 +1,19 @@
+{
+  "game": "Arena Breakout Infinite",
+  "samples": 5,
+  "timeoutMs": 1500,
+  "concurrency": 8,
+  "weights": {
+    "latency": 1,
+    "jitter": 1.5,
+    "loss": 4
+  },
+  "endpoints": [
+    {
+      "name": "substitua-pelo-endpoint-observado",
+      "host": "127.0.0.1",
+      "port": 443,
+      "region": "local-test"
+    }
+  ]
+}

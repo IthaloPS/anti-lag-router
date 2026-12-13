@@ -1,0 +1,17 @@
+{
+  "name": "anti-lag-router",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MVP de medição e seleção de rotas para jogos online.",
+  "scripts": {
+    "start": "node src/cli.js",
+    "discover": "node src/discover.js",
+    "ui": "node src/panel.js",
+    "check": "node --check src/cli.js && node --check src/config.js && node --check src/probe.js && node --check src/ranking.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
