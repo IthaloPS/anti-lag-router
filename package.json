@@ -29,7 +29,7 @@
     "directories": { "output": "dist/installers" },
     "files": ["scripts/desktop.cjs", "src/**/*", "config/routes.example.json", "package.json"],
     "artifactName": "anti-lag-router-${version}-${os}-${arch}.${ext}",
-    "mac": { "category": "public.app-category.utilities", "identity": null },
+    "mac": { "category": "public.app-category.utilities", "identity": "-", "hardenedRuntime": false },
     "win": { "target": ["nsis"] },
     "nsis": { "oneClick": true, "perMachine": false, "runAfterFinish": true }
   },
